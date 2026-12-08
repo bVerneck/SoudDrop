@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundDrop – Baixar Áudio</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="SoundDrop" class="brand-logo" />
+        <div class="brand-text">
+          <h1 id="appTitle">SoundDrop</h1>
+          <span id="appVersion" class="version-tag">v3.0.0</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="scopeToggleBtn" class="scope-pill" type="button" title="Alternar aba atual / todas as abas">
+          <span class="scope-dot"></span>
+          <span id="scopeLabel">Aba atual</span>
+        </button>
+        <button id="openSettingsBtn" class="icon-circle-btn" type="button" aria-label="Configurações" title="Configurações">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Download Destination Bar -->
+    <div class="dest-bar">
+      <div class="dest-info">
+        <svg class="dest-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span id="savingToLabel" class="dest-label">Salvando em:</span>
+        <span id="destValueBadge" class="dest-value">Downloads / SoundDrop</span>
+      </div>
+      <button id="changeDestBtn" class="dest-change-btn" type="button">Alterar</button>
+    </div>
+
+    <!-- Quick-Site & Refresh Bar -->
+    <div class="quick-bar">
+      <button id="refreshBtn" class="icon-circle-btn refresh-btn" type="button" title="Reescanear áudio nesta aba">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+      <div class="site-pills">
+        <button class="site-pill" type="button" data-site="artlist.io" data-url="https://artlist.io">
+          <svg viewBox="0 0 16 16" width="12" height="12"><polygon points="8,2 15,14 1,14" fill="#FACC15"/></svg>
+          <span>Artlist</span>
+        </button>
+        <button class="site-pill" type="button" data-site="epidemicsound.com" data-url="https://www.epidemicsound.com">
+          <svg viewBox="0 0 16 16" width="12" height="12"><circle cx="8" cy="8" r="6" fill="none" stroke="#F8FAFC" stroke-width="2"/><circle cx="8" cy="8" r="2" fill="#F8FAFC"/></svg>
+          <span>Epidemic Sound</span>
+        </button>
+        <button class="site-pill" type="button" data-site="motionarray.com" data-url="https://motionarray.com">
+          <svg viewBox="0 0 16 16" width="12" height="12"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#8B5CF6"/><path d="M4.5 11.5V4.5L8 8.5L11.5 4.5V11.5" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Motion Array</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Track List -->
+    <main class="track-list-wrap">
+      <div id="trackList" class="track-list"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h2 id="emptyTitle">Nenhum áudio detectado ainda</h2>
+        <ul class="empty-steps">
+          <li id="emptyStep1">1. Abra uma página com música, podcast ou efeito sonoro.</li>
+          <li id="emptyStep2">2. Inicie a reprodução na página.</li>
+          <li id="emptyStep3">3. O áudio aparece aqui para prévia e download na pasta escolhida.</li>
+        </ul>
+        <button id="emptyRescanBtn" class="primary-btn" type="button">Reescanear aba</button>
+      </div>
+    </main>
+
+    <!-- Bottom Sticky Player & Batch Controls -->
+    <footer class="app-footer">
+      <div class="volume-row">
+        <button id="muteBtn" class="mute-btn" type="button" aria-label="Silenciar">
+          <svg id="volumeIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="78" aria-label="Volume" />
+        <span id="volumePercent" class="volume-percent">78%</span>
+      </div>
+
+      <div class="batch-row">
+        <button id="removeAllBtn" class="danger-outline-btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+          <span id="removeAllLabel">Remover todos</span>
+        </button>
+
+        <button id="downloadAllBtn" class="primary-btn batch-download-btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="downloadAllLabel">Baixar todos</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Format Selector Popover (Slide 2) -->
+  <div id="formatPopover" class="format-popover hidden" role="menu">
+    <button class="format-option" type="button" data-format="original">
+      <span class="format-option-left">
+        <span class="format-dot"></span>
+        <span id="popoverOrigText">Original</span>
+      </span>
+      <span id="popoverOrigBadge" class="badge-standard">PADRÃO</span>
+    </button>
+    <button class="format-option" type="button" data-format="mp3_320">
+      <span class="format-option-left">
+        <span class="format-dot format-dot-blue"></span>
+        <span>MP3 (320 kbps)</span>
+      </span>
+      <span id="popoverMp3Badge" class="badge-blue">MP3</span>
+    </button>
+    <button class="format-option" type="button" data-format="wav">
+      <span class="format-option-left">
+        <span class="format-dot format-dot-green"></span>
+        <span>WAV (PCM 16-bit)</span>
+      </span>
+      <span id="popoverWavBadge" class="badge-green">WAV</span>
+    </button>
+  </div>
+
+  <!-- Settings Modal (Slide 3 + Download Location Settings) -->
+  <div id="settingsModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="settings-modal">
+      <div class="modal-header">
+        <h2 id="settingsHeading">Configurações</h2>
+        <button id="closeSettingsBtn" class="modal-close-btn" type="button" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Section 1: Download Location (Core Feature) -->
+        <div class="settings-section">
+          <h3 id="downloadLocationHeading" class="section-title">Local de download do áudio</h3>
+
+          <div class="mode-cards">
+            <!-- Mode 1: Custom folder on disk -->
+            <div class="mode-card" id="modeCustomCard">
+              <label class="mode-radio-row" for="modeCustomRadio">
+                <input type="radio" name="downloadMode" value="custom_folder" id="modeCustomRadio" />
+                <div>
+                  <div id="modeCustomTitle" class="mode-title">Pasta personalizada no computador</div>
+                  <div id="modeCustomDesc" class="mode-desc">Salve em qualquer pasta do seu PC (ex: Músicas, Projetos, Área de Trabalho).</div>
+                </div>
+              </label>
+              <div class="mode-details" id="modeCustomDetails">
+                <div class="folder-picker-box">
+                  <span id="selectedFolderName" class="folder-name-text">Nenhuma pasta selecionada</span>
+                  <span id="folderPermBadge" class="perm-badge hidden"></span>
+                </div>
+                <div class="folder-picker-actions">
+                  <button id="pickFolderBtn" class="primary-btn small-btn" type="button">Escolher pasta...</button>
+                  <button id="clearFolderBtn" class="outline-btn small-btn" type="button">Limpar</button>
+                </div>
+                <div id="fsUnsupportedNotice" class="warning-text hidden"></div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Chrome Downloads Subfolder -->
+            <div class="mode-card" id="modeSubfolderCard">
+              <label class="mode-radio-row" for="modeSubfolderRadio">
+                <input type="radio" name="downloadMode" value="chrome_subfolder" id="modeSubfolderRadio" />
+                <div>
+                  <div id="modeSubfolderTitle" class="mode-title">Subpasta dentro de Downloads do Chrome</div>
+                  <div id="modeSubfolderDesc" class="mode-desc">Salva automaticamente dentro da sua pasta padrão de Downloads.</div>
+                </div>
+              </label>
+              <div class="mode-details" id="modeSubfolderDetails">
+                <label class="inline-field">
+                  <span id="subfolderLabel">Nome da subpasta:</span>
+                  <input id="chromeSubfolderInput" type="text" placeholder="SoundDrop" />
+                </label>
+                <div id="pathPreviewText" class="path-preview">Caminho: Downloads/SoundDrop/musica.mp3</div>
+              </div>
+            </div>
+
+            <!-- Mode 3: Always ask -->
+            <div class="mode-card" id="modeAskCard">
+              <label class="mode-radio-row" for="modeAskRadio">
+                <input type="radio" name="downloadMode" value="ask_every_time" id="modeAskRadio" />
+                <div>
+                  <div id="modeAskTitle" class="mode-title">Sempre perguntar onde salvar</div>
+                  <div id="modeAskDesc" class="mode-desc">Abre a janela "Salvar como..." do Windows a cada download.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="organizeBySiteCheckbox" type="checkbox" />
+            <span id="organizeBySiteLabel">Organizar automaticamente em subpastas por site (ex: Artlist/faixa.mp3)</span>
+          </label>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <!-- Section 2: Default Format -->
+        <div class="settings-section">
+          <h3 id="defaultFormatHeading" class="section-title">Formato padrão de download</h3>
+          <div class="format-default-row">
+            <select id="defaultFormatSelect" class="modal-select">
+              <option value="ask">Sempre perguntar</option>
+              <option value="original">Original (Sem conversão)</option>
+              <option value="mp3_192">MP3 (192 kbps)</option>
+              <option value="mp3_320">MP3 (320 kbps)</option>
+              <option value="wav">WAV (PCM 16-bit)</option>
+            </select>
+            <button id="resetFormatBtn" class="outline-btn" type="button">Redefinir</button>
+          </div>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <!-- Section 3: Capture & Language -->
+        <div class="settings-section">
+          <h3 id="captureAndLangHeading" class="section-title">Captura &amp; Idioma</h3>
+          <div class="two-col-fields">
+            <label class="field-col">
+              <span id="minFileSizeLabel">Tamanho mínimo detectado (KB):</span>
+              <input id="minFileSizeInput" type="number" min="0" max="50000" step="1" value="10" />
+            </label>
+            <label class="field-col">
+              <span id="languageLabel">Idioma da interface:</span>
+              <select id="languageSelect" class="modal-select">
+                <option value="pt-BR">Português (BR)</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="cancelSettingsBtn" class="outline-btn" type="button">Cancelar</button>
+        <button id="saveSettingsBtn" class="primary-btn" type="button">Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="lib/lame.min.js"></script>
+  <script src="lib/utils.js"></script>
+  <script src="lib/storage-fs.js"></script>
+  <script src="lib/audio-converter.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
